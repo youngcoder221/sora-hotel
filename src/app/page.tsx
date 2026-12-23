@@ -1,5 +1,11 @@
-import ThemeShowcase from "@/components/ThemeShowcase";
+import HeroSection from "@/components/HeroSection";
+import ManifestoSection from "@/components/ManifestoSection";
 
 export default function Home() {
-  return <ThemeShowcase />;
+  return (
+    <main>
+      <HeroSection />
+      <ManifestoSection />
+    </main>
+  );
 }
