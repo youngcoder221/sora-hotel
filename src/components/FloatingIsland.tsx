@@ -3,10 +3,12 @@
 import { motion } from "framer-motion";
 import { Moon, Sun, Volume2, VolumeX, ArrowUpRight } from "lucide-react";
 import { useAtmosphere } from "@/context/AtmosphereContext";
+import { useBooking } from "@/context/BookingContext";
 
 export default function FloatingIsland() {
   const { isMidnight, toggleAtmosphere, isSoundPlaying, toggleSound } =
     useAtmosphere();
+  const { openBooking } = useBooking();
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -102,7 +104,7 @@ export default function FloatingIsland() {
 
           {/* Bouton Réserver */}
           <button
-            onClick={() => scrollToSection("suites")}
+            onClick={() => openBooking()}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gold text-[#09090B] text-[11px] font-medium uppercase tracking-[0.18em] hover:brightness-110 transition-all cursor-pointer"
           >
             <span>Réserver</span>

@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Compass, Maximize2, Users, ArrowUpRight } from "lucide-react";
 import { SUITES, Suite, formatFcfa } from "@/data/suites";
 import SuiteExplorerModal from "@/components/SuiteExplorerModal";
+import { useBooking } from "@/context/BookingContext";
 
 const FILTERS = [
   { key: "all", label: "Toutes les suites" },
@@ -19,6 +20,7 @@ type FilterKey = (typeof FILTERS)[number]["key"];
 export default function SuitesSection() {
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
   const [exploringSuite, setExploringSuite] = useState<Suite | null>(null);
+  const { openBooking } = useBooking();
 
   const filteredSuites =
     activeFilter === "all"
@@ -146,11 +148,11 @@ export default function SuitesSection() {
                   </div>
 
                   <button
-                    onClick={() => setExploringSuite(suite)}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 border border-line hover:border-gold text-[11px] uppercase tracking-[0.18em] transition-colors cursor-pointer"
+                    onClick={() => openBooking(suite.id)}
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 border border-gold/60 bg-gold/10 hover:bg-gold hover:text-[#09090B] text-[11px] uppercase tracking-[0.18em] transition-all cursor-pointer"
                   >
-                    <span>Visiter</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-gold" />
+                    <span>Réserver</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>

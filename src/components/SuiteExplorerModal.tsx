@@ -8,8 +8,17 @@ import {
   useMotionValue,
   useSpring,
 } from "framer-motion";
-import { X, Compass, Eye, Sparkles, Maximize2, Users } from "lucide-react";
+import {
+  X,
+  Compass,
+  Eye,
+  Sparkles,
+  Maximize2,
+  Users,
+  ArrowUpRight,
+} from "lucide-react";
 import { Suite, formatFcfa } from "@/data/suites";
+import { useBooking } from "@/context/BookingContext";
 
 interface SuiteExplorerModalProps {
   suite: Suite | null;
@@ -36,6 +45,7 @@ function SuiteExplorerContent({
   suite: Suite;
   onClose: () => void;
 }) {
+  const { openBooking } = useBooking();
   const [viewMode, setViewMode] = useState<"main" | "secondary">("main");
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>(
     suite.hotspots[0]?.id ?? null
@@ -211,7 +221,7 @@ function SuiteExplorerContent({
             </div>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-5">
             <div className="text-left md:text-right">
               <p className="text-[10px] uppercase tracking-[0.2em] text-[#9E9A90]">
                 À partir de
@@ -221,6 +231,17 @@ function SuiteExplorerContent({
                 <span className="text-xs font-sans text-[#9E9A90]">/ nuit</span>
               </p>
             </div>
+
+            <button
+              onClick={() => {
+                onClose();
+                openBooking(suite.id);
+              }}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-[#09090B] text-[11px] font-medium uppercase tracking-[0.18em] hover:brightness-110 transition-all cursor-pointer"
+            >
+              <span>Réserver cette suite</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       </motion.div>

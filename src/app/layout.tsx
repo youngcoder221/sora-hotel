@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { AtmosphereProvider } from "@/context/AtmosphereContext";
+import { BookingProvider } from "@/context/BookingContext";
 import SmoothScroll from "@/components/SmoothScroll";
 import FloatingIsland from "@/components/FloatingIsland";
+import BookingDrawer from "@/components/BookingDrawer";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -36,10 +38,13 @@ export default function RootLayout({
     >
       <body className="antialiased selection:bg-gold/30 selection:text-ink">
         <AtmosphereProvider>
-          <SmoothScroll>
-            {children}
-            <FloatingIsland />
-          </SmoothScroll>
+          <BookingProvider>
+            <SmoothScroll>
+              {children}
+              <FloatingIsland />
+              <BookingDrawer />
+            </SmoothScroll>
+          </BookingProvider>
         </AtmosphereProvider>
       </body>
     </html>
