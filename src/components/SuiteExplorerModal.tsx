@@ -20,18 +20,30 @@ export default function SuiteExplorerModal({
   suite,
   onClose,
 }: SuiteExplorerModalProps) {
+  return (
+    <AnimatePresence>
+      {suite && (
+        <SuiteExplorerContent key={suite.id} suite={suite} onClose={onClose} />
+      )}
+    </AnimatePresence>
+  );
+}
+
+function SuiteExplorerContent({
+  suite,
+  onClose,
+}: {
+  suite: Suite;
+  onClose: () => void;
+}) {
   const [viewMode, setViewMode] = useState<"main" | "secondary">("main");
-  const [activeHotspotId, setActiveHotspotId] = useState<string | null>(null);
+  const [activeHotspotId, setActiveHotspotId] = useState<string | null>(
+    suite.hotspots[0]?.id ?? null
+  );
 
   // Mouvement panoramique fluide à la souris
   const rawX = useMotionValue(0);
   const smoothX = useSpring(rawX, { stiffness: 75, damping: 22 });
-
-  useEffect(() => {
-    setViewMode("main");
-    setActiveHotspotId(suite?.hotspots[0]?.id ?? null);
-    rawX.set(0);
-  }, [suite, rawX]);
 
   // Fermer avec la touche Echap
   useEffect(() => {
@@ -49,13 +61,10 @@ export default function SuiteExplorerModal({
     rawX.set(offsetPercent);
   };
 
-  if (!suite) return null;
-
   const activeHotspot = suite.hotspots.find((h) => h.id === activeHotspotId);
 
   return (
-    <AnimatePresence>
-      <motion.div
+    <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -107,6 +116,7 @@ export default function SuiteExplorerModal({
                 }
                 alt={suite.name}
                 fill
+                sizes="100vw"
                 className="object-cover transition-opacity duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/80 via-transparent to-[#09090B]/40" />
@@ -214,6 +224,5 @@ export default function SuiteExplorerModal({
           </div>
         </div>
       </motion.div>
-    </AnimatePresence>
   );
 }

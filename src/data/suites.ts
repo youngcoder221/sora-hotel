@@ -161,7 +161,7 @@ export const SUITES: Suite[] = [
     imageMain:
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80",
     imageSecondary:
-      "https://images.unsplash.com/photo-1631048834425-2cb09b16b3a3?auto=format&fit=crop&w=1800&q=80",
+      "https://images.unsplash.com/photo-1602002418816-5c0aeef426aa?auto=format&fit=crop&w=1800&q=80",
     features: [
       "Piscine miroir 14m",
       "3 Suites indépendantes",

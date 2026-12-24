@@ -34,6 +34,7 @@ export default function HeroSection() {
             alt="SORA Dakar — Piscine à débordement face à l'océan de jour"
             fill
             priority
+            sizes="100vw"
             className="object-cover"
           />
         </motion.div>
@@ -48,6 +49,7 @@ export default function HeroSection() {
             alt="SORA Dakar — Sanctuaire illuminé de nuit"
             fill
             priority
+            sizes="100vw"
             className="object-cover"
           />
         </motion.div>
