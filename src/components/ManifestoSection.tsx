@@ -69,21 +69,6 @@ export default function ManifestoSection() {
         ))}
       </div>
 
-      {/* Ancre temporaire pour le futur catalogue des suites (Étape 3) */}
-      <div
-        id="suites"
-        className="mt-32 border border-line bg-surface-elevated p-12 text-center space-y-3"
-      >
-        <p className="text-xs uppercase tracking-[0.25em] text-gold">
-          Prochaine étape
-        </p>
-        <h3 className="font-serif text-3xl font-light">
-          Collection des Suites & Visite 360°
-        </h3>
-        <p className="text-sm text-ink-muted">
-          À construire ensemble à l’Étape 3.
-        </p>
-      </div>
-    </section>
+      </section>
   );
 }
