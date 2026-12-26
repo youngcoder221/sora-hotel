@@ -94,9 +94,7 @@ src/
 ## 🌐 Déploiement
 
 Le projet est prêt pour un déploiement instantané sur **Vercel** sans configuration d'environnement requise :
-* **Démo Live :** *À compléter après déploiement sur Vercel*
-
----
+* **Démo Live :** [sora-hotel.vercel.app — Découvrir le sanctuaire](https://sora-hotel.vercel.app)---
 
 ## 👤 Auteur
 
