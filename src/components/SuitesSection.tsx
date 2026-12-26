@@ -161,9 +161,6 @@ export default function SuitesSection() {
         ))}
       </div>
 
-      {/* Espace bas pour ne pas être masqué par le dock flottant */}
-      <div className="h-20" />
-
       {/* Modale d'Exploration Panoramique */}
       <SuiteExplorerModal
         suite={exploringSuite}

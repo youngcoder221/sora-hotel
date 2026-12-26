@@ -5,6 +5,7 @@ import { BookingProvider } from "@/context/BookingContext";
 import SmoothScroll from "@/components/SmoothScroll";
 import FloatingIsland from "@/components/FloatingIsland";
 import BookingDrawer from "@/components/BookingDrawer";
+import Preloader from "@/components/Preloader";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -39,6 +40,7 @@ export default function RootLayout({
       <body className="antialiased selection:bg-gold/30 selection:text-ink">
         <AtmosphereProvider>
           <BookingProvider>
+            <Preloader />
             <SmoothScroll>
               {children}
               <FloatingIsland />
